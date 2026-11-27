@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Shell
+    x:Class="InvestNote.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:InvestNote.Views"
+    FlyoutBehavior="Locked"
+    FlyoutWidth="240"
+    FlyoutBackgroundColor="{AppThemeBinding Light={StaticResource LightSidebarBackground}, Dark={StaticResource DarkSidebarBackground}}">
+
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout Padding="16,8,16,8"
+                             Spacing="16">
+            <Grid ColumnDefinitions="44,*"
+                  ColumnSpacing="10">
+                <Border Grid.Column="0"
+                        WidthRequest="44"
+                        HeightRequest="44"
+                        TranslationY="3"
+                        Padding="8"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource LightPrimaryColor}, Dark={StaticResource DarkPrimaryColor}}">
+                    <Image Source="investnote_logo.png"
+                           WidthRequest="28"
+                           HeightRequest="28"
+                           Aspect="AspectFit"/>
+                </Border>
+                <VerticalStackLayout Grid.Column="1"
+                                     VerticalOptions="Center"
+                                     Spacing="2">
+                    <Label Text="InvestNote"
+                           FontSize="22"
+                           FontAttributes="Bold"/>
+                    <Label Text="Dziennik inwestycyjny"
+                           FontSize="11"
+                           TextColor="{AppThemeBinding Light={StaticResource LightSecondaryTextColor}, Dark={StaticResource DarkSecondaryTextColor}}"/>
+                </VerticalStackLayout>
+            </Grid>
+            <BoxView HeightRequest="1"/>
+            <Label Text="MENU GŁÓWNE"
+                   FontSize="11"
+                   FontAttributes="Bold"
+                   Margin="4,0,0,0"
+                   TextColor="{AppThemeBinding Light={StaticResource LightSecondaryTextColor}, Dark={StaticResource DarkSecondaryTextColor}}"/>
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Border Margin="8,2"
+                    Padding="0"
+                    HeightRequest="44"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 8"
+                    BackgroundColor="Transparent">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal"/>
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor"
+                                            Value="{AppThemeBinding Light={StaticResource LightHoverItemBackground}, Dark={StaticResource DarkHoverItemBackground}}"/>
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Selected"/>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+                <Border Padding="12,0"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 8"
+                        BackgroundColor="Transparent">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border"
+                                     Binding="{Binding IsChecked}"
+                                     Value="True">
+                            <Setter Property="BackgroundColor"
+                                    Value="{AppThemeBinding Light={StaticResource LightSelectedItemBackground}, Dark={StaticResource DarkSelectedItemBackground}}"/>
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Grid ColumnDefinitions="20,*"
+                          ColumnSpacing="12">
+                        <Image Grid.Column="0"
+                               Source="{Binding FlyoutIcon}"
+                               WidthRequest="20"
+                               HeightRequest="20"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="{Binding Title}"
+                               FontSize="14"
+                               VerticalTextAlignment="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding IsChecked}"
+                                             Value="True">
+                                    <Setter Property="TextColor"
+                                            Value="{AppThemeBinding Light={StaticResource LightPrimaryColorStrong}, Dark={StaticResource DarkPrimaryColor}}"/>
+                                    <Setter Property="FontAttributes"
+                                            Value="Bold"/>
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Grid>
+                </Border>
+            </Border>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <Shell.FlyoutFooter>
+        <VerticalStackLayout Padding="16,8,16,16"
+                             Spacing="12">
+            <Button Text="{AppThemeBinding Light='Ciemny motyw', Dark='Jasny motyw'}"
+                    ImageSource="{AppThemeBinding Light=moon.png, Dark=sun.png}"
+                    ContentLayout="Left,12"
+                    BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light={StaticResource LightPrimaryTextColor}, Dark={StaticResource DarkPrimaryTextColor}}"
+                    FontSize="14"
+                    HeightRequest="44"
+                    CornerRadius="8"
+                    Clicked="OnThemeSwitchClicked"/>
+            <BoxView HeightRequest="1"/>
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Grid.Column="0"
+                       Text="InvestNote"
+                       FontSize="11"
+                       TextColor="{AppThemeBinding Light={StaticResource LightSecondaryTextColor}, Dark={StaticResource DarkSecondaryTextColor}}"/>
+                <Label Grid.Column="1"
+                       Text="v1.0"
+                       FontSize="11"
+                       TextColor="{AppThemeBinding Light={StaticResource LightSecondaryTextColor}, Dark={StaticResource DarkSecondaryTextColor}}"/>
+            </Grid>
+        </VerticalStackLayout>
+    </Shell.FlyoutFooter>
+
+    <ShellContent
+        Title="Podsumowanie"
+        FlyoutIcon="{AppThemeBinding Light=dashboard.png, Dark=dashboard_dark.png}"
+        ContentTemplate="{DataTemplate views:DashboardPage}"
+        Route="DashboardPage" />
+    <ShellContent
+        Title="Mój portfel"
+        FlyoutIcon="{AppThemeBinding Light=portfolio.png, Dark=portfolio_dark.png}"
+        ContentTemplate="{DataTemplate views:PortfolioPage}"
+        Route="PortfolioPage" />
+    <ShellContent
+        Title="Transakcje"
+        FlyoutIcon="{AppThemeBinding Light=transactions.png, Dark=transactions_dark.png}"
+        ContentTemplate="{DataTemplate views:TransactionsPage}"
+        Route="TransactionsPage" />
+    <ShellContent
+        Title="Rachunki"
+        FlyoutIcon="{AppThemeBinding Light=accounts.png, Dark=accounts_dark.png}"
+        ContentTemplate="{DataTemplate views:BrokerageAccountsPage}"
+        Route="BrokerageAccountsPage" />
+    <ShellContent
+        Title="Raporty"
+        FlyoutIcon="{AppThemeBinding Light=reports.png, Dark=reports_dark.png}"
+        ContentTemplate="{DataTemplate views:ReportsPage}"
+        Route="ReportsPage" />
+</Shell>

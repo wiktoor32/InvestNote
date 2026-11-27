@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Note: For Android please see also Platforms\Android\Resources\values\colors.xml -->
+
+    <Color x:Key="Primary">#512BD4</Color>
+    <Color x:Key="PrimaryDark">#ac99ea</Color>
+    <Color x:Key="PrimaryDarkText">#242424</Color>
+    <Color x:Key="Secondary">#DFD8F7</Color>
+    <Color x:Key="SecondaryDarkText">#9880e5</Color>
+    <Color x:Key="Tertiary">#2B0B98</Color>
+
+    <Color x:Key="White">White</Color>
+    <Color x:Key="Black">Black</Color>
+    <Color x:Key="Magenta">#D600AA</Color>
+    <Color x:Key="MidnightBlue">#190649</Color>
+    <Color x:Key="OffBlack">#1f1f1f</Color>
+
+    <Color x:Key="Gray100">#E1E1E1</Color>
+    <Color x:Key="Gray200">#C8C8C8</Color>
+    <Color x:Key="Gray300">#ACACAC</Color>
+    <Color x:Key="Gray400">#919191</Color>
+    <Color x:Key="Gray500">#6E6E6E</Color>
+    <Color x:Key="Gray600">#404040</Color>
+    <Color x:Key="Gray900">#212121</Color>
+    <Color x:Key="Gray950">#141414</Color>
+
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
+    <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>
+    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}"/>
+    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}"/>
+
+    <SolidColorBrush x:Key="Gray100Brush" Color="{StaticResource Gray100}"/>
+    <SolidColorBrush x:Key="Gray200Brush" Color="{StaticResource Gray200}"/>
+    <SolidColorBrush x:Key="Gray300Brush" Color="{StaticResource Gray300}"/>
+    <SolidColorBrush x:Key="Gray400Brush" Color="{StaticResource Gray400}"/>
+    <SolidColorBrush x:Key="Gray500Brush" Color="{StaticResource Gray500}"/>
+    <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
+    <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
+    <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+
+    <!-- InvestNote - Light theme -->
+    <Color x:Key="LightPrimaryColor">#059669</Color>
+    <Color x:Key="LightPrimaryColorStrong">#065F46</Color>
+    <Color x:Key="LightSidebarBackground">#F4F8F6</Color>
+    <Color x:Key="LightPageBackground">#F8FAFC</Color>
+    <Color x:Key="LightCardBackground">#FFFFFF</Color>
+    <Color x:Key="LightSelectedItemBackground">#BFE7D6</Color>
+    <Color x:Key="LightHoverItemBackground">#E5F0EA</Color>    
+    <Color x:Key="LightPrimaryTextColor">#0F172A</Color>
+    <Color x:Key="LightSecondaryTextColor">#5E6E82</Color>
+    <Color x:Key="LightDividerColor">#C5D2CB</Color>
+    <Color x:Key="LightTopBarBackground">#E5F0EA</Color>
+    <Color x:Key="LightTitleBarBackground">#047857</Color>
+    <Color x:Key="LightTitleBarInactiveForegroundColor">#82BCAB</Color>
+
+    <!-- InvestNote - Dark theme -->
+    <Color x:Key="DarkPrimaryColor">#34D399</Color>
+    <Color x:Key="DarkPrimaryColorStrong">#10B981</Color>
+    <Color x:Key="DarkSidebarBackground">#141E2B</Color>
+    <Color x:Key="DarkPageBackground">#1B2432</Color>
+    <Color x:Key="DarkCardBackground">#223042</Color>
+    <Color x:Key="DarkSelectedItemBackground">#163D35</Color>
+    <Color x:Key="DarkHoverItemBackground">#223042</Color>
+    <Color x:Key="DarkPrimaryTextColor">#F8FAFC</Color>
+    <Color x:Key="DarkSecondaryTextColor">#94A3B8</Color>
+    <Color x:Key="DarkDividerColor">#2F3B4C</Color>
+    <Color x:Key="DarkTopBarBackground">#16202B</Color>
+    <Color x:Key="DarkTitleBarBackground">#163D35</Color>
+    <Color x:Key="DarkTitleBarInactiveForegroundColor">#8B9E9A</Color>
+
+    <!-- InvestNote - Shared title bar colors -->
+    <Color x:Key="TitleBarForegroundColor">#FFFFFF</Color>
+    <Color x:Key="TitleBarButtonHoverColor">#26FFFFFF</Color>
+    <Color x:Key="TitleBarButtonPressedColor">#40FFFFFF</Color>
+</ResourceDictionary>
