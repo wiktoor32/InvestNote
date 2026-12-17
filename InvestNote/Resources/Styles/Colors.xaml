@@ -76,4 +76,7 @@
     <Color x:Key="TitleBarForegroundColor">#FFFFFF</Color>
     <Color x:Key="TitleBarButtonHoverColor">#26FFFFFF</Color>
     <Color x:Key="TitleBarButtonPressedColor">#40FFFFFF</Color>
+
+    <!-- InvestNote - Shared overlay colors -->
+    <Color x:Key="OverlayBackground">#60000000</Color>
 </ResourceDictionary>
