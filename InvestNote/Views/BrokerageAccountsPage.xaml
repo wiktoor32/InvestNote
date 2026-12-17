@@ -7,22 +7,268 @@
     Title="Rachunki"
     Shell.NavBarIsVisible="False">
 
-    <Grid Padding="24"
-          RowDefinitions="Auto,Auto,*"
-          RowSpacing="16">
-        <VerticalStackLayout Grid.Row="0"
-                             Spacing="4">
-            <Label Text="Rachunki"
-                   Style="{StaticResource Headline}"/>
-            <Label Text="Zarządzaj swoimi rachunkami maklerskimi i środkami pieniężnymi"
-                   Style="{StaticResource SubHeadline}"/>
-        </VerticalStackLayout>
-        <BoxView Grid.Row="1"
-                 HeightRequest="1"/>
-        <Grid Grid.Row="2">
+    <Grid>
 
-            <!-- Brokerage accounts content -->
+        <!-- Główny układ strony -->
+        <Grid Padding="24"
+              RowDefinitions="Auto,Auto,*"
+              RowSpacing="16">
 
+            <!-- Nagłówek strony -->
+            <VerticalStackLayout Grid.Row="0"
+                                 Spacing="4">
+
+                <Label Text="Rachunki"
+                       Style="{StaticResource Headline}"/>
+
+                <Label Text="Zarządzaj swoimi rachunkami maklerskimi i środkami pieniężnymi"
+                       Style="{StaticResource SubHeadline}"/>
+            </VerticalStackLayout>
+
+            <BoxView Grid.Row="1"
+                     HeightRequest="1"/>
+
+            <!-- Zawartość strony -->
+            <Grid Grid.Row="2"
+                  RowDefinitions="Auto,Auto,*"
+                  RowSpacing="20">
+
+                <!-- Przyciski -->
+                <HorizontalStackLayout Grid.Row="0"
+                                       Spacing="12">
+
+                    <Button Text="+ Nowy rachunek"
+                            Clicked="OnAddAccountClicked"/>
+
+                    <Button Text="+ Wpłata / wypłata"
+                            Clicked="OnAddCashOperationClicked"/>
+                </HorizontalStackLayout>
+
+                <!-- Sekcja rachunków maklerskich -->
+                <VerticalStackLayout Grid.Row="1"
+                                     Spacing="12">
+
+                    <Label Text="Rachunki maklerskie"
+                           FontSize="20"
+                           FontAttributes="Bold"/>
+
+                    <Border>
+                        <Label Text="Lista rachunków maklerskich"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Sekcja historii operacji gotówkowych -->
+                <VerticalStackLayout Grid.Row="2"
+                                     Spacing="12">
+
+                    <Label Text="Historia operacji gotówkowych"
+                           FontSize="20"
+                           FontAttributes="Bold"/>
+
+                    <Border>
+                        <Label Text="Lista operacji gotówkowych"/>
+                    </Border>
+                </VerticalStackLayout>
+
+            </Grid>
         </Grid>
+
+        <!-- Formularz dodawania nowego rachunku maklerskiego -->
+        <Grid x:Name="AddAccountOverlay"
+              ZIndex="10"
+              IsVisible="False"
+              BackgroundColor="{StaticResource OverlayBackground}">
+
+            <Border WidthRequest="440"
+                    Padding="24"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Nowy rachunek maklerski"
+                           FontSize="22"
+                           FontAttributes="Bold"/>
+
+                    <!-- Nazwa rachunku -->
+                    <Label Text="Nazwa rachunku"/>
+
+                    <Entry Placeholder="np. Rachunek główny"/>
+
+                    <!-- Wybór brokera -->
+                    <Label Text="Broker"/>
+
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="8">
+
+                        <Picker Grid.Column="0"
+                                ItemsSource="{Binding Brokers}"
+                                ItemDisplayBinding="{Binding ShortName}"/>
+
+                        <Button Grid.Column="1"
+                                Text="+ Nowy broker"
+                                Clicked="OnAddBrokerClicked"
+                                VerticalOptions="Center"/>
+                    </Grid>
+
+                    <!-- Formularz dodawania nowego brokera -->
+                    <Border x:Name="AddBrokerForm"
+                            IsVisible="False">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label Text="Nowy broker"
+                                   FontSize="18"
+                                   FontAttributes="Bold"/>
+
+                            <Label Text="Pełna nazwa"/>
+
+                            <Entry Placeholder="np. Interactive Brokers"
+                                   Text="{Binding BrokerFullName, Mode=TwoWay}"/>
+
+                            <Label Text="Skrócona nazwa"/>
+
+                            <Entry Placeholder="np. IBKR"
+                                   Text="{Binding BrokerShortName, Mode=TwoWay}"/>
+
+                            <HorizontalStackLayout Spacing="8"
+                                                   HorizontalOptions="End">
+
+                                <Button Text="Anuluj"
+                                        Clicked="OnCancelBrokerClicked"/>
+
+                                <Button Text="Dodaj brokera"
+                                        IsEnabled="False"/>
+                            </HorizontalStackLayout>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Wybór waluty rachunku -->
+                    <Label Text="Waluta rachunku"/>
+
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="8">
+
+                        <Picker Grid.Column="0"
+                                ItemsSource="{Binding Currencies}"
+                                ItemDisplayBinding="{Binding Code}"/>
+
+                        <Button Grid.Column="1"
+                                Text="+ Nowa waluta"
+                                Clicked="OnAddCurrencyClicked"
+                                VerticalOptions="Center"/>
+                    </Grid>
+
+                    <!-- Formularz dodawania nowej waluty -->
+                    <Border x:Name="AddCurrencyForm"
+                            IsVisible="False">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label Text="Nowa waluta"
+                                   FontSize="18"
+                                   FontAttributes="Bold"/>
+
+                            <Label Text="Kod waluty"/>
+
+                            <Entry Placeholder="np. CHF"
+                                   MaxLength="3"/>
+
+                            <Label Text="Nazwa waluty"/>
+
+                            <Entry Placeholder="np. Frank szwajcarski"
+                                   MaxLength="50"/>
+
+                            <HorizontalStackLayout Spacing="8"
+                                                   HorizontalOptions="End">
+
+                                <Button Text="Anuluj"
+                                        Clicked="OnCancelCurrencyClicked"/>
+
+                                <Button Text="Dodaj walutę"
+                                        IsEnabled="False"/>
+                            </HorizontalStackLayout>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Przyciski formularza nowego rachunku -->
+                    <HorizontalStackLayout Spacing="12"
+                                           HorizontalOptions="End">
+
+                        <Button Text="Anuluj"
+                                Clicked="OnCloseAccountClicked"/>
+
+                        <Button Text="Zapisz"
+                                IsEnabled="False"/>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- Formularz wpłaty i wypłaty środków pieniężnych -->
+        <Grid x:Name="AddCashOperationOverlay"
+              ZIndex="10"
+              IsVisible="False"
+              BackgroundColor="{StaticResource OverlayBackground}">
+
+            <Border WidthRequest="440"
+                    Padding="24"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Nowa operacja gotówkowa"
+                           FontSize="22"
+                           FontAttributes="Bold"/>
+
+                    <!-- Wybór rachunku maklerskiego -->
+                    <Label Text="Rachunek maklerski"/>
+
+                    <Picker/>
+
+                    <!-- Wybór typu operacji -->
+                    <Label Text="Typ operacji"/>
+
+                    <Picker ItemsSource="{Binding CashOperationTypes}"
+                            ItemDisplayBinding="{Binding Name}"/>
+
+                    <!-- Kwota operacji -->
+                    <Label Text="Kwota"/>
+
+                    <Entry Placeholder="np. 1000,00"
+                           Keyboard="Numeric"/>
+
+                    <!-- Data operacji -->
+                    <Label Text="Data operacji"/>
+
+                    <DatePicker Format="dd.MM.yyyy"/>
+
+                    <!-- Opcjonalna notatka -->
+                    <Label Text="Notatka (opcjonalnie)"/>
+
+                    <Editor Placeholder="np. Środki na kolejne inwestycje"
+                            HeightRequest="80"
+                            MaxLength="250"/>
+
+                    <!-- Przyciski formularza operacji gotówkowej -->
+                    <HorizontalStackLayout Spacing="12"
+                                           HorizontalOptions="End">
+
+                        <Button Text="Anuluj"
+                                Clicked="OnCloseCashOperationClicked"/>
+
+                        <Button Text="Zapisz"
+                                IsEnabled="False"/>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
     </Grid>
+
 </ContentPage>
