@@ -32,8 +32,6 @@ namespace InvestNote
 
             builder.Services.AddTransient<BrokerageAccountsViewModel>();
             builder.Services.AddTransient<BrokerageAccountsPage>();
-            builder.Services.AddTransient<PortfolioViewModel>();
-            builder.Services.AddTransient<PortfolioPage>();
             builder.Services.AddTransient<TransactionsViewModel>();
             builder.Services.AddTransient<TransactionsPage>();
 

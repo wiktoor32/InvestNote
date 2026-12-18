@@ -8,8 +8,6 @@
     Shell.NavBarIsVisible="False">
 
     <Grid>
-
-        <!-- Główny układ strony -->
         <Grid Padding="24"
               RowDefinitions="Auto,Auto,*"
               RowSpacing="16">
@@ -69,7 +67,6 @@
                     VerticalOptions="Center">
 
                 <ScrollView VerticalScrollBarVisibility="Default">
-
                     <VerticalStackLayout Spacing="12"
                                          Padding="20">
 
@@ -77,15 +74,11 @@
                                FontSize="22"
                                FontAttributes="Bold"/>
 
-                        <!-- Wybór typu transakcji -->
                         <Label Text="Typ transakcji"/>
-
                         <Picker ItemsSource="{Binding TransactionTypes}"
                                 ItemDisplayBinding="{Binding Name}"/>
 
-                        <!-- Wybór typu instrumentu -->
                         <Label Text="Typ instrumentu"/>
-
                         <Grid ColumnDefinitions="*,Auto"
                               ColumnSpacing="8">
 
@@ -104,15 +97,14 @@
                                 IsVisible="False">
 
                             <VerticalStackLayout Spacing="8">
-
                                 <Label Text="Nowy typ instrumentu"
                                        FontSize="18"
                                        FontAttributes="Bold"/>
 
                                 <Label Text="Nazwa typu"/>
-
                                 <Entry Placeholder="np. Obligacje"
-                                       MaxLength="50"/>
+                                       MaxLength="50"
+                                       Text="{Binding AssetTypeName}"/>
 
                                 <HorizontalStackLayout Spacing="8"
                                                        HorizontalOptions="End">
@@ -121,14 +113,12 @@
                                             Clicked="OnCancelAssetTypeClicked"/>
 
                                     <Button Text="Dodaj"
-                                            IsEnabled="False"/>
+                                             Command="{Binding AddAssetTypeCommand}"/>
                                 </HorizontalStackLayout>
                             </VerticalStackLayout>
                         </Border>
 
-                        <!-- Wybór instrumentu -->
                         <Label Text="Instrument"/>
-
                         <Grid ColumnDefinitions="*,Auto"
                               ColumnSpacing="8">
 
@@ -145,23 +135,19 @@
                                 IsVisible="False">
 
                             <VerticalStackLayout Spacing="8">
-
                                 <Label Text="Nowy instrument"
                                        FontSize="18"
                                        FontAttributes="Bold"/>
 
                                 <Label Text="Pełna nazwa"/>
-
                                 <Entry Placeholder="np. Vanguard FTSE All-World"
                                        MaxLength="150"/>
 
                                 <Label Text="Symbol"/>
-
                                 <Entry Placeholder="np. VWCE"
                                        MaxLength="30"/>
 
                                 <Label Text="ISIN"/>
-
                                 <Entry Placeholder="np. IE00BK5BQT80"
                                        MaxLength="12"/>
 
@@ -177,12 +163,9 @@
                             </VerticalStackLayout>
                         </Border>
 
-                        <!-- Wybór rachunku maklerskiego -->
                         <Label Text="Rachunek maklerski"/>
-
                         <Picker/>
 
-                        <!-- Ilość i cena jednostkowa -->
                         <Grid ColumnDefinitions="*,*"
                               ColumnSpacing="12">
 
@@ -190,7 +173,6 @@
                                                  Spacing="8">
 
                                 <Label Text="Ilość"/>
-
                                 <Entry Placeholder="np. 5"
                                        Keyboard="Numeric"/>
                             </VerticalStackLayout>
@@ -199,13 +181,11 @@
                                                  Spacing="8">
 
                                 <Label Text="Cena jednostkowa"/>
-
                                 <Entry Placeholder="np. 120,50"
                                        Keyboard="Numeric"/>
                             </VerticalStackLayout>
                         </Grid>
 
-                        <!-- Prowizja i data transakcji -->
                         <Grid ColumnDefinitions="*,*"
                               ColumnSpacing="12">
 
@@ -213,7 +193,6 @@
                                                  Spacing="8">
 
                                 <Label Text="Kwota prowizji"/>
-
                                 <Entry Placeholder="0,00"
                                        Keyboard="Numeric"/>
                             </VerticalStackLayout>
@@ -222,14 +201,11 @@
                                                  Spacing="8">
 
                                 <Label Text="Data transakcji"/>
-
                                 <DatePicker Format="dd.MM.yyyy"/>
                             </VerticalStackLayout>
                         </Grid>
 
-                        <!-- Opcjonalna notatka -->
                         <Label Text="Notatka (opcjonalnie)"/>
-
                         <Editor Placeholder="np. Zakup długoterminowy"
                                 HeightRequest="80"
                                 MaxLength="250"/>
@@ -244,11 +220,8 @@
                             <Button Text="Zapisz"
                                     IsEnabled="False"/>
                         </HorizontalStackLayout>
-
                     </VerticalStackLayout>
-
                 </ScrollView>
-
             </Border>
         </Grid>
     </Grid>

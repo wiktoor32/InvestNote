@@ -17,8 +17,13 @@ public class BrokerageAccountsViewModel : INotifyPropertyChanged
     public ObservableCollection<Currency> Currencies { get; } = new();
     public ObservableCollection<CashOperationType> CashOperationTypes { get; } = new();
 
+    public Command AddBrokerCommand { get; }
+    public Command AddCurrencyCommand { get; }
+
     private string _brokerFullName = string.Empty;
     private string _brokerShortName = string.Empty;
+    private string _currencyCode = string.Empty;
+    private string _currencyName = string.Empty;
 
     public string BrokerFullName
     {
@@ -40,9 +45,32 @@ public class BrokerageAccountsViewModel : INotifyPropertyChanged
         }
     }
 
+    public string CurrencyCode
+    {
+        get => _currencyCode;
+        set
+        {
+            _currencyCode = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public string CurrencyName
+    {
+        get => _currencyName;
+        set
+        {
+            _currencyName = value;
+            OnPropertyChanged();
+        }
+    }
+
     public BrokerageAccountsViewModel(LookupService lookupService)
     {
         _lookupService = lookupService;
+
+        AddBrokerCommand = new Command(async () => await AddBrokerAsync());
+        AddCurrencyCommand = new Command(async () => await AddCurrencyAsync());
     }
 
     public async Task LoadBrokersAsync()
@@ -93,7 +121,38 @@ public class BrokerageAccountsViewModel : INotifyPropertyChanged
     protected void OnPropertyChanged(
         [CallerMemberName] string? propertyName = null)
     {
-        PropertyChanged?.Invoke(
-            this, new PropertyChangedEventArgs(propertyName));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+
+    private async Task AddBrokerAsync()
+    {
+        var broker = new Broker
+        {
+            FullName = BrokerFullName,
+            ShortName = BrokerShortName
+        };
+
+        await _lookupService.AddBrokerAsync(broker);
+
+        await LoadBrokersAsync();
+
+        BrokerFullName = string.Empty;
+        BrokerShortName = string.Empty;
+    }
+
+    private async Task AddCurrencyAsync()
+    {
+        var currency = new Currency
+        {
+            Code = CurrencyCode,
+            Name = CurrencyName
+        };
+
+        await _lookupService.AddCurrencyAsync(currency);
+
+        await LoadCurrenciesAsync();
+
+        CurrencyCode = string.Empty;
+        CurrencyName = string.Empty;
     }
 }

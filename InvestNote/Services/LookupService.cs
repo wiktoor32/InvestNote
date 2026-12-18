@@ -9,7 +9,7 @@ namespace InvestNote.Services;
 
 public class LookupService
 {
-    private IDbContextFactory<InvestNoteDbContext> _contextFactory;
+    private readonly IDbContextFactory<InvestNoteDbContext> _contextFactory;
 
     public LookupService(IDbContextFactory<InvestNoteDbContext> contextFactory)
     {
@@ -64,5 +64,32 @@ public class LookupService
             .AsNoTracking()
             .OrderBy(t => t.Id)
             .ToListAsync();
+    }
+
+    public async Task AddBrokerAsync(Broker broker)
+    {
+        using var context = _contextFactory.CreateDbContext();
+
+        context.Brokers.Add(broker);
+
+        await context.SaveChangesAsync();
+    }
+
+    public async Task AddCurrencyAsync(Currency currency)
+    {
+        using var context = _contextFactory.CreateDbContext();
+
+        context.Currencies.Add(currency);
+
+        await context.SaveChangesAsync();
+    }
+
+    public async Task AddAssetTypeAsync(AssetType assetType)
+    {
+        using var context = _contextFactory.CreateDbContext();
+
+        context.AssetTypes.Add(assetType);
+
+        await context.SaveChangesAsync();
     }
 }
