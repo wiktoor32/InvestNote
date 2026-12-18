@@ -8,8 +8,6 @@
     Shell.NavBarIsVisible="False">
 
     <Grid>
-
-        <!-- Główny układ strony -->
         <Grid Padding="24"
               RowDefinitions="Auto,Auto,*"
               RowSpacing="16">
@@ -69,7 +67,6 @@
                         <Label Text="Lista operacji gotówkowych"/>
                     </Border>
                 </VerticalStackLayout>
-
             </Grid>
         </Grid>
 
@@ -85,19 +82,14 @@
                     VerticalOptions="Center">
 
                 <VerticalStackLayout Spacing="12">
-
                     <Label Text="Nowy rachunek maklerski"
                            FontSize="22"
                            FontAttributes="Bold"/>
 
-                    <!-- Nazwa rachunku -->
                     <Label Text="Nazwa rachunku"/>
-
                     <Entry Placeholder="np. Rachunek główny"/>
 
-                    <!-- Wybór brokera -->
                     <Label Text="Broker"/>
-
                     <Grid ColumnDefinitions="*,Auto"
                           ColumnSpacing="8">
 
@@ -116,20 +108,17 @@
                             IsVisible="False">
 
                         <VerticalStackLayout Spacing="8">
-
                             <Label Text="Nowy broker"
                                    FontSize="18"
                                    FontAttributes="Bold"/>
 
                             <Label Text="Pełna nazwa"/>
-
                             <Entry Placeholder="np. Interactive Brokers"
-                                   Text="{Binding BrokerFullName, Mode=TwoWay}"/>
+                                   Text="{Binding BrokerFullName}"/>
 
                             <Label Text="Skrócona nazwa"/>
-
                             <Entry Placeholder="np. IBKR"
-                                   Text="{Binding BrokerShortName, Mode=TwoWay}"/>
+                                   Text="{Binding BrokerShortName}"/>
 
                             <HorizontalStackLayout Spacing="8"
                                                    HorizontalOptions="End">
@@ -138,15 +127,12 @@
                                         Clicked="OnCancelBrokerClicked"/>
 
                                 <Button Text="Dodaj brokera"
-                                        IsEnabled="False"/>
+                                        Command="{Binding AddBrokerCommand}"/>
                             </HorizontalStackLayout>
-
                         </VerticalStackLayout>
                     </Border>
 
-                    <!-- Wybór waluty rachunku -->
                     <Label Text="Waluta rachunku"/>
-
                     <Grid ColumnDefinitions="*,Auto"
                           ColumnSpacing="8">
 
@@ -165,20 +151,19 @@
                             IsVisible="False">
 
                         <VerticalStackLayout Spacing="8">
-
                             <Label Text="Nowa waluta"
                                    FontSize="18"
                                    FontAttributes="Bold"/>
 
                             <Label Text="Kod waluty"/>
-
                             <Entry Placeholder="np. CHF"
-                                   MaxLength="3"/>
+                                   MaxLength="3"
+                                   Text="{Binding CurrencyCode}"/>
 
                             <Label Text="Nazwa waluty"/>
-
                             <Entry Placeholder="np. Frank szwajcarski"
-                                   MaxLength="50"/>
+                                   MaxLength="50"
+                                   Text="{Binding CurrencyName}"/>
 
                             <HorizontalStackLayout Spacing="8"
                                                    HorizontalOptions="End">
@@ -187,9 +172,8 @@
                                         Clicked="OnCancelCurrencyClicked"/>
 
                                 <Button Text="Dodaj walutę"
-                                        IsEnabled="False"/>
+                                        Command="{Binding AddCurrencyCommand}"/>
                             </HorizontalStackLayout>
-
                         </VerticalStackLayout>
                     </Border>
 
@@ -203,7 +187,6 @@
                         <Button Text="Zapisz"
                                 IsEnabled="False"/>
                     </HorizontalStackLayout>
-
                 </VerticalStackLayout>
             </Border>
         </Grid>
@@ -220,36 +203,26 @@
                     VerticalOptions="Center">
 
                 <VerticalStackLayout Spacing="12">
-
                     <Label Text="Nowa operacja gotówkowa"
                            FontSize="22"
                            FontAttributes="Bold"/>
 
-                    <!-- Wybór rachunku maklerskiego -->
                     <Label Text="Rachunek maklerski"/>
 
                     <Picker/>
 
-                    <!-- Wybór typu operacji -->
                     <Label Text="Typ operacji"/>
-
                     <Picker ItemsSource="{Binding CashOperationTypes}"
                             ItemDisplayBinding="{Binding Name}"/>
 
-                    <!-- Kwota operacji -->
                     <Label Text="Kwota"/>
-
                     <Entry Placeholder="np. 1000,00"
                            Keyboard="Numeric"/>
 
-                    <!-- Data operacji -->
                     <Label Text="Data operacji"/>
-
                     <DatePicker Format="dd.MM.yyyy"/>
 
-                    <!-- Opcjonalna notatka -->
                     <Label Text="Notatka (opcjonalnie)"/>
-
                     <Editor Placeholder="np. Środki na kolejne inwestycje"
                             HeightRequest="80"
                             MaxLength="250"/>
@@ -264,11 +237,8 @@
                         <Button Text="Zapisz"
                                 IsEnabled="False"/>
                     </HorizontalStackLayout>
-
                 </VerticalStackLayout>
             </Border>
         </Grid>
-
     </Grid>
-
 </ContentPage>

@@ -3,20 +3,38 @@ using InvestNote.Services;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace InvestNote.ViewModels;
 
-public class TransactionsViewModel
+public class TransactionsViewModel : INotifyPropertyChanged
 {
     private readonly LookupService _lookupService;
 
     public ObservableCollection<TransactionType> TransactionTypes { get; } = new();
     public ObservableCollection<AssetType> AssetTypes { get; } = new();
 
+    public Command AddAssetTypeCommand { get; }
+
+    private string _assetTypeName = string.Empty;
+
+    public string AssetTypeName
+    {
+        get => _assetTypeName;
+        set
+        {
+            _assetTypeName = value;
+            OnPropertyChanged();
+        }
+    }
+
     public TransactionsViewModel(LookupService lookupService)
     {
         _lookupService = lookupService;
+
+        AddAssetTypeCommand = new Command(async () => await AddAssetTypeAsync());
     }
 
     public async Task LoadTransactionTypesAsync()
@@ -47,5 +65,28 @@ public class TransactionsViewModel
     {
         await LoadTransactionTypesAsync();
         await LoadAssetTypesAsync();
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    protected void OnPropertyChanged(
+        [CallerMemberName] string? propertyName = null)
+    {
+        PropertyChanged?.Invoke(
+            this, new PropertyChangedEventArgs(propertyName));
+    }
+
+    private async Task AddAssetTypeAsync()
+    {
+        var assetType = new AssetType
+        {
+            Name = AssetTypeName
+        };
+
+        await _lookupService.AddAssetTypeAsync(assetType);
+
+        await LoadAssetTypesAsync();
+
+        AssetTypeName = string.Empty;
     }
 }
