@@ -25,10 +25,10 @@ namespace InvestNote
 #endif
             var connectionString = @"Server=.\SQLEXPRESS;Database=InvestNoteDb;Trusted_Connection=True;TrustServerCertificate=True;";
 
-            builder.Services.AddDbContextFactory<InvestNoteDbContext>(
-                options => options.UseSqlServer(connectionString));
+            builder.Services.AddDbContext<InvestNoteDbContext>(
+                options => options.UseSqlServer(connectionString),ServiceLifetime.Transient);
 
-            builder.Services.AddSingleton<LookupService>();
+            builder.Services.AddTransient<LookupService>();
 
             builder.Services.AddTransient<BrokerageAccountsViewModel>();
             builder.Services.AddTransient<BrokerageAccountsPage>();
