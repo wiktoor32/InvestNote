@@ -1,24 +1,21 @@
 ﻿using InvestNote.Data;
 using InvestNote.Models;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace InvestNote.Services;
 
 public class LookupService
 {
-    private readonly IDbContextFactory<InvestNoteDbContext> _contextFactory;
+    private readonly DbContextOptions<InvestNoteDbContext> _options;
 
-    public LookupService(IDbContextFactory<InvestNoteDbContext> contextFactory)
+    public LookupService(DbContextOptions<InvestNoteDbContext> options)
     {
-        _contextFactory = contextFactory;
+        _options = options;
     }
 
     public async Task<List<Broker>> GetBrokersAsync()
     {
-        using var context = _contextFactory.CreateDbContext();
+        using var context = new InvestNoteDbContext(_options);
 
         return await context.Brokers
             .AsNoTracking()
@@ -28,7 +25,7 @@ public class LookupService
 
     public async Task<List<Currency>> GetCurrenciesAsync()
     {
-        using var context = _contextFactory.CreateDbContext();
+        using var context = new InvestNoteDbContext(_options);
 
         return await context.Currencies
             .AsNoTracking()
@@ -38,7 +35,7 @@ public class LookupService
 
     public async Task<List<AssetType>> GetAssetTypesAsync()
     {
-        using var context = _contextFactory.CreateDbContext();
+        using var context = new InvestNoteDbContext(_options);
 
         return await context.AssetTypes
             .AsNoTracking()
@@ -48,7 +45,7 @@ public class LookupService
 
     public async Task<List<CashOperationType>> GetCashOperationTypesAsync()
     {
-        using var context = _contextFactory.CreateDbContext();
+        using var context = new InvestNoteDbContext(_options);
 
         return await context.CashOperationTypes
             .AsNoTracking()
@@ -56,9 +53,10 @@ public class LookupService
             .ToListAsync();
     }
 
+
     public async Task<List<TransactionType>> GetTransactionTypesAsync()
     {
-        using var context = _contextFactory.CreateDbContext();
+        using var context = new InvestNoteDbContext(_options);
 
         return await context.TransactionTypes
             .AsNoTracking()
@@ -68,7 +66,7 @@ public class LookupService
 
     public async Task AddBrokerAsync(Broker broker)
     {
-        using var context = _contextFactory.CreateDbContext();
+        using var context = new InvestNoteDbContext(_options);
 
         context.Brokers.Add(broker);
 
@@ -77,7 +75,7 @@ public class LookupService
 
     public async Task AddCurrencyAsync(Currency currency)
     {
-        using var context = _contextFactory.CreateDbContext();
+        using var context = new InvestNoteDbContext(_options);
 
         context.Currencies.Add(currency);
 
@@ -86,7 +84,7 @@ public class LookupService
 
     public async Task AddAssetTypeAsync(AssetType assetType)
     {
-        using var context = _contextFactory.CreateDbContext();
+        using var context = new InvestNoteDbContext(_options);
 
         context.AssetTypes.Add(assetType);
 
